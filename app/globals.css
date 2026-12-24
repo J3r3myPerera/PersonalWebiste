@@ -2,242 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ──────────────────────────────────────────
-   EDITORIAL TOKENS
-   Dark is the default; light applies when
-   next-themes drops the `.dark` class.
-   ────────────────────────────────────────── */
-
+/* Blue means "you can press this", plus the one chart line that is mine. */
 :root {
-  --bg: #100f0d;
-  --surface: #181713;
-  --raise: #201e19;
-  --text: #f3efe6;
-  --muted: #a7a196;
-  --faint: #726c62;
-  --line: rgba(243, 239, 230, 0.12);
-  --line-strong: rgba(243, 239, 230, 0.24);
-  --accent: #e0653b;
-  --accent-soft: rgba(224, 101, 59, 0.13);
-
-  /* Ambient depth — warm light falling from the top-left. */
-  --glow: rgba(224, 101, 59, 0.13);
-  --grain-opacity: 0.09;
-  --shadow-card: 0 1px 2px rgba(8, 6, 4, 0.5), 0 12px 32px -12px rgba(8, 6, 4, 0.7);
-
-  /* z-scale — keep every layer on this ladder. */
-  --z-nav: 50;
-  --z-grain: 100;
+  --bg: #eceff3;
+  --sheet: #ffffff;
+  --hover: #f5f7f9;
+  --ink: #151a21;
+  --muted: #56606e;
+  --line: #dce1e7;
+  --context: #8a94a1;
+  --accent: #1f4bd8;
+  --on-accent: #ffffff;
+  --nav: 4rem;
+  color-scheme: light;
 }
 
-html:not(.dark) {
-  --bg: #f4f1ea;
-  --surface: #faf8f3;
-  --raise: #ffffff;
-  --text: #1a1815;
-  --muted: #57534b;
-  --faint: #918b7f;
-  --line: rgba(26, 24, 21, 0.12);
-  --line-strong: rgba(26, 24, 21, 0.22);
-  --accent: #b4431f;
-  --accent-soft: rgba(180, 67, 31, 0.09);
-
-  --glow: rgba(180, 67, 31, 0.09);
-  --grain-opacity: 0.055;
-  /* Warm-tinted shadow, not neutral black. */
-  --shadow-card: 0 1px 2px rgba(72, 56, 42, 0.07), 0 14px 34px -14px rgba(72, 56, 42, 0.22);
+html.dark {
+  --bg: #0f1318;
+  --sheet: #181d24;
+  --hover: #1e242c;
+  --ink: #e8ebef;
+  --muted: #9aa4b1;
+  --line: #2a313b;
+  --context: #737e8c;
+  --accent: #8daaff;
+  --on-accent: #0f1318;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
   }
-
   body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-weight: 450;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    transition: background-color 0.3s ease, color 0.2s ease;
+    @apply bg-bg font-sans text-body text-ink antialiased;
   }
-
-  /* Film grain over the whole page — breaks the digital flatness.
-     Pointer-events none so it never intercepts a click. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-grain);
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    /* soft-light over desaturated noise: texture without crushing contrast.
-       `overlay` flattens the palette here — don't swap it back. */
-    mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  ::selection {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  ::-webkit-scrollbar {
-    width: 11px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--bg);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--line-strong);
-  }
-
-  /* Headings should never strand a single word on the last line. */
   h1,
   h2,
   h3 {
+    @apply font-display;
     text-wrap: balance;
   }
-
   p {
     text-wrap: pretty;
   }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: calc(var(--nav) + 1.5rem);
   }
 }
 
 @layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-14;
+  .wrap {
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8;
   }
-
-  /* ── Section scaffolding ── */
-
-  .section {
-    @apply scroll-mt-[66px] border-t border-line;
+  .sheet {
+    @apply rounded-xl bg-sheet;
   }
-
-  /* Bottom padding runs slightly heavier than top — optically even. */
-  .section-inner {
-    @apply container-page flex flex-wrap items-start gap-[clamp(28px,5vw,80px)] pb-[clamp(68px,10vw,144px)] pt-[clamp(60px,9vw,128px)];
+  .btn {
+    @apply inline-flex min-h-[44px] items-center rounded-md bg-accent px-5 font-semibold text-[var(--on-accent)] transition-[filter,transform] duration-200 hover:brightness-110 active:translate-y-px;
   }
-
-  .section-rail {
-    @apply min-w-[150px] shrink-0 grow-0 basis-[180px] lg:sticky lg:top-24;
+  .link {
+    @apply font-medium text-accent underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-200 hover:decoration-current;
   }
-
-  .section-num {
-    @apply block font-mono text-xs tabular-nums tracking-[0.14em] text-accent;
-  }
-
-  .section-label {
-    @apply mt-1.5 block font-mono text-xs uppercase tracking-[0.14em] text-ink-faint;
-  }
-
-  .section-body {
-    @apply min-w-[min(100%,320px)] flex-1 basis-[520px];
-  }
-
-  /* ── Type ── */
-
-  .heading-section {
-    @apply font-serif text-[clamp(1.9rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.02em];
-  }
-
-  .lede {
-    @apply text-[1.02rem] leading-[1.7] text-ink-muted;
-  }
-
-  .meta {
-    @apply font-mono text-xs tabular-nums tracking-[0.06em] text-ink-faint;
-  }
-
-  /* Dates, grades, scores — figures that should align in a column. */
-  .tnum {
-    @apply tabular-nums;
-  }
-
-  /* ── Rules ── */
-
-  .rule-list {
-    @apply border-t border-line-strong;
-  }
-
-  .rule-row {
-    @apply border-b border-line;
-  }
-
-  /* ── Surfaces ── */
-
-  /* Elevation only where it earns its place: the two linked cards. */
-  .card-raise {
-    @apply rounded-md border border-line-strong bg-surface shadow-[var(--shadow-card)] transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-accent;
-  }
-
-  /* Ambient warm light behind the hero — an off-centre radial wash rather
-     than a flat 45° gradient, so the top of the page has some depth. */
-  .ambient-glow {
-    @apply pointer-events-none absolute -z-10 select-none;
-    background: radial-gradient(
-      55% 60% at 18% 0%,
-      var(--glow) 0%,
-      transparent 72%
-    );
-  }
-
-  /* ── Buttons ── */
-
-  .btn-base {
-    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-3 text-sm font-medium transition-[filter,background-color,border-color,transform] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-y-px active:scale-[0.985];
-  }
-
-  .btn-primary {
-    @apply btn-base gap-2.5 bg-accent text-white hover:brightness-110;
-  }
-
-  .btn-ghost {
-    @apply btn-base border border-line-strong text-ink hover:bg-surface;
-  }
-
-  .btn-quiet {
-    @apply btn-base border border-line text-ink-muted hover:border-line-strong hover:text-ink;
-  }
-
-  /* ── Nav ── */
-
-  .nav-link {
-    @apply relative inline-block px-3 py-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-200 hover:text-ink focus:outline-none focus-visible:text-ink focus-visible:ring-1 focus-visible:ring-accent;
-  }
-
-  /* Current section: a short accent rule under the label. */
-  .nav-link[aria-current="true"] {
-    @apply text-ink;
-  }
-
-  .nav-link[aria-current="true"]::after {
-    content: "";
-    @apply absolute inset-x-3 bottom-0.5 h-px bg-accent;
-  }
-
-  .icon-btn {
-    @apply grid place-items-center border border-line text-ink-muted transition-[color,border-color,transform] duration-200 hover:border-line-strong hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:scale-95;
-  }
-
-  /* ── Accessibility ── */
-
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[var(--z-nav)] focus:rounded-[3px] focus:bg-accent focus:px-4 focus:py-2.5 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.1em] focus:text-white;
+    @apply fixed left-4 top-2 z-20 -translate-y-20 rounded-md bg-accent px-5 py-2.5 font-semibold text-[var(--on-accent)] focus:translate-y-0;
+  }
+
+  /* One grid for the table head and every row, so the columns line up. */
+  .work-grid {
+    @apply grid grid-cols-[1fr_auto_1.25rem] items-baseline gap-x-4 px-5 sm:px-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_minmax(0,4fr)_3rem_1.25rem] lg:gap-x-6;
+  }
+
+  /* Height animates through the grid track, so content is never measured. */
+  .drawer {
+    @apply invisible grid grid-rows-[0fr];
+    transition:
+      grid-template-rows 0.32s cubic-bezier(0.3, 0.7, 0.2, 1),
+      visibility 0s 0.32s;
+  }
+  .drawer[data-open="true"] {
+    @apply visible grid-rows-[1fr];
+    transition: grid-template-rows 0.32s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

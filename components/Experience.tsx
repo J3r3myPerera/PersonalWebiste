@@ -1,105 +1,42 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-type Role = {
-  company: string;
-  title: string;
-  period: string;
-  location: string;
-  bullets: string[];
-  tags: string[];
-};
-
-const roles: Role[] = [
-  {
-    company: "IFS",
-    title: "Associate Software Engineer",
-    period: "Jul 2024 — Present",
-    location: "Colombo, Sri Lanka",
-    bullets: [
-      "Contributing to enterprise software products used by customers around the world.",
-      "Working across the stack: building features, debugging real-world issues and collaborating across distributed teams.",
-      "Continuously sharpening engineering fundamentals: code quality, testing and design.",
-    ],
-    tags: ["Enterprise", "Full-stack", "Agile"],
-  },
-  {
-    company: "Commercial Bank of Ceylon PLC",
-    title: "Intern",
-    period: "Feb 2021 — Sep 2021",
-    location: "Head Office, Colombo 11",
-    bullets: [
-      "Engaged with customers across phone, email and in-person channels to provide accurate information.",
-      "Partnered with internal teams to analyse and resolve customer issues efficiently.",
-      "Worked on bank-issued endorsements end-to-end.",
-    ],
-    tags: ["Customer ops", "Problem solving", "Banking"],
-  },
-];
+import { education, roles } from "@/lib/content";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section">
-      <div className="section-inner">
-        <div className="section-rail">
-          <span className="section-num">02</span>
-          <span className="section-label">Experience</span>
+    <section
+      id="experience"
+      aria-label="Experience and education"
+      className="wrap grid gap-x-16 gap-y-14 pt-16 md:pt-24 lg:grid-cols-[7fr_5fr]"
+    >
+      <div>
+        <h2 className="text-head font-bold tracking-[-0.01em]">Experience</h2>
+        <div className="mt-6 space-y-10">
+          {roles.map((r) => (
+            <article key={r.company}>
+              <h3 className="text-lead font-bold">
+                {r.title}, {r.company}
+              </h3>
+              <p className="text-small text-muted">
+                {r.period}, {r.location}
+              </p>
+              <div className="mt-3 max-w-[58ch] space-y-1.5">
+                {r.points.map((point) => (
+                  <p key={point}>{point}</p>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
-
-        <div className="section-body">
-          <h2 className="heading-section mb-11 max-w-[18ch]">
-            Where I&rsquo;ve been building things.
-          </h2>
-
-          <div className="rule-list">
-            {roles.map((r, i) => (
-              <motion.div
-                key={r.company}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="rule-row flex flex-wrap gap-[clamp(20px,4vw,56px)] py-8"
-              >
-                <div className="min-w-[130px] flex-initial basis-[150px]">
-                  <div className="font-mono text-[11.5px] tabular-nums tracking-[0.06em]">
-                    {r.period}
-                  </div>
-                  <div className="mt-1.5 text-[12.5px] text-ink-faint">
-                    {r.location}
-                  </div>
-                </div>
-
-                <div className="min-w-[min(100%,280px)] flex-1 basis-[380px]">
-                  <h3 className="font-serif text-[1.45rem] font-medium tracking-[-0.01em]">
-                    {r.title}
-                  </h3>
-                  <div className="mt-1.5 font-mono text-xs uppercase tracking-[0.06em] text-accent">
-                    {r.company}
-                  </div>
-
-                  <ul className="mt-4 max-w-[64ch] space-y-2">
-                    {r.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="relative pl-5 text-[0.97rem] leading-[1.72] text-ink-muted"
-                      >
-                        <span className="absolute left-0 top-0 font-mono text-ink-faint">
-                          ·
-                        </span>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 font-mono text-xs tracking-[0.06em] text-ink-faint">
-                    {r.tags.join("   ·   ")}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+      </div>
+      <div id="education">
+        <h2 className="text-head font-bold tracking-[-0.01em]">Education</h2>
+        <div className="mt-6 space-y-10">
+          {education.map((e) => (
+            <article key={e.title}>
+              <h3 className="text-lead font-bold">{e.title}</h3>
+              <p className="font-medium">{e.result}</p>
+              <p className="mt-2 max-w-[46ch] text-small text-muted">{e.place}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

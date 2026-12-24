@@ -10,9 +10,11 @@ export default function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      // A new key, so a theme saved under an earlier design does not carry over.
+      storageKey="theme-minimal"
+      defaultTheme="light"
       enableSystem={false}
-      disableTransitionOnChange={false}
+      disableTransitionOnChange
     >
       {children}
     </NextThemesProvider>
