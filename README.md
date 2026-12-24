@@ -1,7 +1,7 @@
 # Jeremy Perera: Personal Website
 
 Personal portfolio for **Jeremy Perera**, Associate Software Engineer at IFS.
-Built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS** and **Framer Motion**.
+Built with **Next.js 14 (App Router)**, **TypeScript** and **Tailwind CSS**.
 
 ## Getting started
 
@@ -25,34 +25,33 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ```
 app/
-  layout.tsx       # Root layout, fonts, metadata
-  page.tsx         # Composes all sections
-  globals.css      # Tailwind base + design tokens
+  layout.tsx            # Root layout, font, metadata
+  page.tsx              # Composes all sections
+  globals.css           # Colours (light and dark) and shared styles
+  opengraph-image.tsx   # Social card
+  fonts/                # Hanken Grotesk, with its licence
+lib/
+  content.ts            # Projects, roles, skills, education and links
 components/
-  Navigation.tsx
-  Hero.tsx
-  About.tsx
-  Experience.tsx
-  Skills.tsx
-  Projects.tsx
-  Education.tsx
-  VolunteerWork.tsx
-  OpenSource.tsx
-  Contact.tsx
-  Footer.tsx
-  ThemeProvider.tsx
-  ThemeToggle.tsx
-tailwind.config.ts # Custom theme (colors, fonts, animations)
+  Navigation.tsx  ThemeProvider.tsx  ThemeToggle.tsx
+  Hero.tsx  About.tsx  Projects.tsx  Experience.tsx  OpenSource.tsx
+  Skills.tsx  Education.tsx  Contact.tsx  Footer.tsx
+  Section.tsx           # Shared layout: heading left, content right
+  Reveal.tsx            # Section entrance
+tailwind.config.ts      # Type sizes and colour names
 ```
+
+Most of the text lives in `lib/content.ts`. The introduction is in `Hero.tsx` and
+`About.tsx`.
 
 ## Open source contributions
 
-| Project                                                                         | Upstream                                                                          | Role                        |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------- |
-| [J3r3myPerera/transformers](https://github.com/J3r3myPerera/transformers)       | [huggingface/transformers](https://github.com/huggingface/transformers)           | Contributor · Code Reviewer |
-| [J3r3myPerera/prefect](https://github.com/J3r3myPerera/prefect)                 | [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)                         | Contributor                 |
-| [J3r3myPerera/stats](https://github.com/J3r3myPerera/stats)                     | [exelban/stats](https://github.com/exelban/stats)                                 | Contributor                 |
-| [J3r3myPerera/running-heatmap](https://github.com/J3r3myPerera/running-heatmap) | [moresamwilson/running-heatmap](https://github.com/moresamwilson/running-heatmap) | Contributor                 |
+| Project                                                                          | Status                    |
+| -------------------------------------------------------------------------------- | ------------------------- |
+| [huggingface/transformers](https://github.com/huggingface/transformers)           | Two pull requests merged  |
+| [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)                         | Three pull requests merged |
+| [moresamwilson/running-heatmap](https://github.com/moresamwilson/running-heatmap) | One pull request open     |
+| [exelban/stats](https://github.com/exelban/stats)                                 | One feature proposed      |
 
 ## Volunteer work
 

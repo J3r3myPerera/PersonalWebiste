@@ -1,66 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import ThemeProvider from "@/components/ThemeProvider";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const hanken = localFont({
+  src: "./fonts/HankenGrotesk-latin.woff2",
+  weight: "400 700",
   display: "swap",
-  variable: "--font-plex-sans",
+  variable: "--font-hanken",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-newsreader",
-  // Next 14 has no fallback metrics for Newsreader; opt out of the override.
-  adjustFontFallback: false,
-  fallback: ["Georgia", "serif"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-plex-mono",
-});
+const title = "Jeremy Perera, Software Engineer in Colombo";
+const description =
+  "Jeremy Perera is a software engineer at IFS in Colombo and a First Class Honours graduate in Software Engineering, working in web, backend and machine learning.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jeremyperera.com"),
-  title: "Jeremy Perera: Associate Software Engineer",
-  description:
-    "Personal site of Jeremy Perera, Associate Software Engineer at IFS. Building thoughtful software, exploring data, and shipping ideas.",
+  title,
+  description,
   keywords: [
     "Jeremy Perera",
     "Dinuka Perera",
-    "Software Developer",
+    "Software Engineer",
+    "First Class Honours",
+    "Federated Learning",
     "IFS",
     "Portfolio",
     "Sri Lanka",
   ],
   authors: [{ name: "Jeremy Perera" }],
-  openGraph: {
-    title: "Jeremy Perera: Associate Software Engineer",
-    description:
-      "Personal site of Jeremy Perera, Associate Software Engineer at IFS.",
-    type: "website",
-    locale: "en_GB",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Jeremy Perera: Associate Software Engineer",
-    description:
-      "Personal site of Jeremy Perera, Associate Software Engineer at IFS.",
-  },
+  openGraph: { title, description, type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#100f0d" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -72,9 +46,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plexSans.variable} ${newsreader.variable} ${plexMono.variable}`}
+      className={hanken.variable}
     >
-      <body className="font-sans">
+      <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
