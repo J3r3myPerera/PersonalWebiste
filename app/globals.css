@@ -2,31 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Blue means "you can press this", plus the one chart line that is mine. */
 :root {
-  --bg: #ffffff;
-  --panel: #f5f5f4;
-  --track: #e4e4e1;
-  --ink: #19191b;
-  --muted: #5f5f66;
-  --accent: #0b6b50;
-  --nav: 4.5rem;
+  --bg: #eceff3;
+  --sheet: #ffffff;
+  --hover: #f5f7f9;
+  --ink: #151a21;
+  --muted: #56606e;
+  --line: #dce1e7;
+  --context: #8a94a1;
+  --accent: #1f4bd8;
+  --on-accent: #ffffff;
+  --nav: 4rem;
   color-scheme: light;
 }
 
 html.dark {
-  --bg: #131314;
-  --panel: #1d1d1f;
-  --track: #333336;
-  --ink: #ededee;
-  --muted: #a3a3aa;
-  --accent: #62c9a5;
+  --bg: #0f1318;
+  --sheet: #181d24;
+  --hover: #1e242c;
+  --ink: #e8ebef;
+  --muted: #9aa4b1;
+  --line: #2a313b;
+  --context: #737e8c;
+  --accent: #8daaff;
+  --on-accent: #0f1318;
   color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--nav);
+    scroll-padding-top: 1.5rem;
   }
   body {
     @apply bg-bg font-sans text-body text-ink antialiased;
@@ -34,6 +41,7 @@ html.dark {
   h1,
   h2,
   h3 {
+    @apply font-display;
     text-wrap: balance;
   }
   p {
@@ -41,51 +49,64 @@ html.dark {
   }
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 4px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 3px;
   }
   ::selection {
     background: var(--accent);
-    color: var(--bg);
+    color: var(--on-accent);
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: calc(var(--nav) + 1.5rem);
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1128px] px-6;
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8;
+  }
+  .sheet {
+    @apply rounded-xl bg-sheet;
   }
   .btn {
-    @apply inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 font-medium text-bg transition-[opacity,transform] duration-200 hover:opacity-85 active:scale-[0.98];
+    @apply inline-flex min-h-[44px] items-center rounded-md bg-accent px-5 font-semibold text-[var(--on-accent)] transition-[filter,transform] duration-200 hover:brightness-110 active:translate-y-px;
   }
   .link {
-    @apply font-medium underline decoration-[var(--track)] decoration-2 underline-offset-[5px] transition-colors duration-200 hover:text-accent hover:decoration-current;
+    @apply font-medium text-accent underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-200 hover:decoration-current;
   }
   .skip-link {
-    @apply fixed left-4 top-3 z-[60] -translate-y-20 rounded-full bg-ink px-5 py-2.5 font-medium text-bg focus:translate-y-0;
+    @apply fixed left-4 top-2 z-20 -translate-y-20 rounded-md bg-accent px-5 py-2.5 font-semibold text-[var(--on-accent)] focus:translate-y-0;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  /* One grid for the table head and every row, so the columns line up. */
+  .work-grid {
+    @apply grid grid-cols-[1fr_auto_1.25rem] items-baseline gap-x-4 px-5 sm:px-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_minmax(0,4fr)_3rem_1.25rem] lg:gap-x-6;
+  }
+
+  /* Height animates through the grid track, so content is never measured. */
+  .drawer {
+    @apply invisible grid grid-rows-[0fr];
     transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+      grid-template-rows 0.32s cubic-bezier(0.3, 0.7, 0.2, 1),
+      visibility 0s 0.32s;
   }
-  [data-reveal="out"] {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  .bar {
-    transform-origin: left;
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-  }
-  [data-reveal="out"] .bar {
-    transform: scaleX(0);
+  .drawer[data-open="true"] {
+    @apply visible grid-rows-[1fr];
+    transition: grid-template-rows 0.32s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

@@ -3,145 +3,260 @@ export const GITHUB = "https://github.com/J3r3myPerera";
 export const LINKEDIN = "https://linkedin.com/in/dinuka-jeremy";
 
 export const navLinks = [
-  { href: "#projects", label: "Work" },
-  { href: "#experience", label: "Experience" },
+  { href: "#work", label: "Work" },
   { href: "#opensource", label: "Open source" },
-  { href: "#education", label: "Education" },
+  { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
 
-export const facts = [
-  { label: "Now", value: "Associate Software Engineer, IFS" },
-  { label: "Degree", value: "First Class Honours, BEng" },
-  { label: "Focus", value: "Web, backend, machine learning" },
-  { label: "Based in", value: "Colombo, Sri Lanka" },
-];
-
-export const finalProject = {
-  title: "Federated learning on personal finance data",
-  when: "Final-year project",
-  description:
-    "Twelve clients train one model that predicts disposable income, and none of them shares its data. My own strategy, SmartFedProx, adapts to how far each client has drifted.",
-  more: "I wrote the simulation framework, rebuilt it on Flower, added a FastAPI dashboard with WandB tracking and CI/CD, and deployed it on AWS EC2.",
-  stack: "Python, PyTorch, Flower, FastAPI, AWS",
-  href: "https://github.com/J3r3myPerera/FLRegressionFwr",
-  /** R² after 20 rounds, from the run published with the code. */
-  scores: [
-    { name: "SmartFedProx", value: 0.74 },
-    { name: "FedProx", value: 0.6 },
-    { name: "FedAvg", value: 0.44 },
-  ],
+export type Project = {
+  id: string;
+  title: string;
+  /** One line, shown while the row is closed. */
+  summary: string;
+  /** Shown when the row opens. */
+  body: string[];
+  role?: string;
+  when: string;
+  /** Short date for the table column. */
+  year: string;
+  /** The first three are shown in the closed row; all of them can be filtered on. */
+  stack: string[];
+  areas: string[];
+  link?: { href: string; label: string };
+  visual?: "training" | "church";
 };
 
-export const church = {
-  title: "St. Mary’s Church, Maharagama",
-  when: "Volunteer work, ongoing",
-  description:
-    "I designed and built the parish website, and I still look after it. The parish uses it for Mass times, events, church history and news.",
-  stack: "Next.js, TypeScript, Tailwind CSS, Framer Motion",
-  href: "https://stmarysmaharagama.org/",
-};
-
-export const projects = [
+export const projects: Project[] = [
   {
+    id: "federated-learning",
+    title: "Federated learning on personal finance data",
+    summary: "Twelve clients train one model without sharing their data. Paper published.",
+    body: [
+      "The model predicts disposable income. Each client trains it on its own records and shares only the weights. Clients with different data pull the model in different directions, so I wrote SmartFedProx, a strategy that adjusts to how far each one has drifted.",
+      "I started with my own simulation framework, then rebuilt it on Flower. I gave it a FastAPI dashboard, WandB tracking and CI/CD, and deployed it on AWS EC2.",
+      "A paper on this work has been published. The transcript is out now, and the publisher will release the full paper later.",
+    ],
+    role: "Final-year project",
+    when: "completed June 2026",
+    year: "2026",
+    stack: ["Python", "PyTorch", "Flower", "FastAPI", "WandB", "AWS"],
+    areas: ["Machine learning"],
+    link: { href: "https://github.com/J3r3myPerera/FLRegressionFwr", label: "Read the code" },
+    visual: "training",
+  },
+  {
+    id: "st-marys",
+    title: "St. Mary’s Church, Maharagama",
+    summary: "The parish website, which I look after as a volunteer.",
+    body: [
+      "I designed and built it, and I still maintain it. The parish uses it for Mass times and events, and it also carries news and the history of the church.",
+    ],
+    role: "Volunteer work",
+    when: "ongoing",
+    year: "Now",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    areas: ["Web"],
+    link: { href: "https://stmarysmaharagama.org/", label: "Visit the site" },
+    visual: "church",
+  },
+  {
+    id: "tea-factory-ops",
     title: "Tea Factory Ops",
-    when: "With one collaborator, since 2025",
-    description:
-      "Sri Lanka’s bought-leaf tea factories still run on paper. This replaces the weighing book with a web app and a companion mobile app for leaf intake, suppliers, quality and monthly payments.",
-    stack: "Next.js 15, TypeScript, Supabase, Expo, Turborepo",
-    href: "https://github.com/J3r3myPerera/tea-factory-board-leaf-project",
+    summary: "Replaces the paper weighing book in Sri Lankan tea factories.",
+    body: [
+      "Sri Lanka’s bought-leaf tea factories still run on paper. We’re replacing that with a web app and a mobile app that handle leaf intake, suppliers, quality and monthly payments.",
+      "After that we want to add a marketplace where leaf suppliers and factories can find each other.",
+    ],
+    role: "With one collaborator",
+    when: "since 2025",
+    year: "Now",
+    stack: ["Next.js", "TypeScript", "Supabase", "Expo", "Turborepo", "Tailwind CSS"],
+    areas: ["Web"],
+    link: {
+      href: "https://github.com/J3r3myPerera/tea-factory-board-leaf-project",
+      label: "Read the code",
+    },
   },
   {
+    id: "ai-running-tool",
     title: "AI Running Tool",
-    when: "In progress, 2026",
-    description:
-      "A web product that helps runners train smarter with AI. I designed it for many customers from the first commit.",
-    stack: "SaaS, AI, multi-tenant architecture",
+    summary: "Training help for runners, using AI.",
+    body: [
+      "A web app for runners. It’s multi-tenant, so many customers can share one system.",
+    ],
+    role: "In progress",
+    when: "2026",
+    year: "2026",
+    stack: ["Multi-tenant SaaS", "AI"],
+    areas: ["Web"],
   },
   {
-    title: "The Predictor",
-    when: "Team lead, August 2022 to April 2023",
-    description:
-      "A web app that forecasts stock prices with machine learning. I led the team and worked on the data science. It was selected for the Microsoft Imagine Cup 2023.",
-    stack: "Python, data science, web",
-  },
-];
-
-export const otherProjects = [
-  {
+    id: "resume-builder",
     title: "Resume Builder",
-    when: "In progress, 2026",
-    body: "A web product for building and managing professional CVs, designed to serve many customers on one system.",
-    stack: "SaaS, multi-tenant architecture",
+    summary: "A tool for writing and managing CVs.",
+    body: ["It’s a web app, and multi-tenant so that many customers can share one system."],
+    role: "In progress",
+    when: "2026",
+    year: "2026",
+    stack: ["Multi-tenant SaaS"],
+    areas: ["Web"],
   },
   {
+    id: "the-predictor",
+    title: "The Predictor",
+    summary: "Stock price forecasting, selected for Microsoft Imagine Cup 2023.",
+    body: [
+      "I led the team and worked on the data science side. The app forecasts stock prices with machine learning.",
+    ],
+    role: "Team lead",
+    when: "August 2022 to April 2023",
+    year: "2023",
+    stack: ["Python", "Data science"],
+    areas: ["Machine learning", "Web"],
+  },
+  {
+    id: "energy-forecasting",
     title: "Energy forecasting in R",
+    summary: "A neural network that predicts electricity load.",
+    body: [
+      "I cleaned and clustered a real electricity dataset, then trained an MLP neural network on it.",
+    ],
     when: "April to May 2023",
-    body: "Cleaned a real electricity dataset, clustered it, and trained an MLP neural network to predict load.",
-    stack: "R, machine learning",
+    year: "2023",
+    stack: ["R", "MLP neural networks"],
+    areas: ["Machine learning"],
+    link: {
+      href: "https://github.com/J3r3myPerera/Simple-Neural-Network-in-R",
+      label: "Read the code",
+    },
   },
   {
+    id: "http-server",
     title: "HTTP server in Java",
+    summary: "A small server, and a client that talks to it.",
+    body: ["The two talk over a local port. I wrote them to learn how networking works."],
     when: "February 2023",
-    body: "A small HTTP server and a client that talks to it over a local port, written to learn how networking works.",
-    stack: "Java, HTTP",
+    year: "2023",
+    stack: ["Java", "HTTP"],
+    areas: [],
+    link: { href: "https://github.com/J3r3myPerera/HTTPWithJava", label: "Read the code" },
   },
   {
+    id: "doctor-appointments",
     title: "Doctor appointments",
+    summary: "A desktop booking system.",
+    body: ["You book a doctor’s appointment through a Swing interface, with object-oriented Java behind it."],
+    role: "Coursework",
     when: "January 2023",
-    body: "A desktop booking system with a Swing interface and a clean object-oriented design.",
-    stack: "Java, Swing",
+    year: "2023",
+    stack: ["Java", "Swing"],
+    areas: [],
+    link: {
+      href: "https://github.com/J3r3myPerera/Skin-Consultation-System-with-booking-an-Appointment-using-Java-GUI-JSwing-included-",
+      label: "Read the code",
+    },
   },
   {
+    id: "hotel-booking",
     title: "Hotel booking",
+    summary: "A room reservation system.",
+    body: ["Written in Java. I focused on managing state cleanly and keeping the interface simple."],
     when: "2022",
-    body: "A reservation system with careful state handling and a simple interface.",
-    stack: "Java",
+    year: "2022",
+    stack: ["Java"],
+    areas: [],
   },
   {
+    id: "early-sites",
     title: "Early personal sites",
-    when: "Since April 2023",
-    body: "Earlier versions of this website, hosted on Firebase and written without a framework.",
-    stack: "HTML, CSS, JavaScript",
+    summary: "Earlier versions of this website, without a framework.",
+    body: ["Plain HTML, CSS and JavaScript, hosted on Firebase."],
+    when: "From April 2023",
+    year: "2023",
+    stack: ["HTML and CSS", "JavaScript", "Firebase"],
+    areas: ["Web"],
+    link: { href: "https://github.com/J3r3myPerera/Website", label: "Read the code" },
   },
   {
+    id: "art-of-coffee",
     title: "The Art of Coffee",
+    summary: "A coffee shop with a working basket.",
+    body: ["A small site for ordering coffee, where you add coffees to a basket."],
+    role: "Group coursework",
     when: "2021",
-    body: "A coffee shop with a working basket, made as group coursework.",
-    stack: "HTML, CSS, JavaScript",
+    year: "2021",
+    stack: ["HTML and CSS", "JavaScript"],
+    areas: ["Web"],
+    link: { href: "https://github.com/J3r3myPerera/The-Art-of-Coffee", label: "Read the code" },
   },
   {
+    id: "the-score",
     title: "The Score",
-    when: "SLIIT CodeFest 2019",
-    body: "A cricket scoring app. Our school team took it to the quarter-finals of the competition.",
-    stack: "Python",
+    summary: "An app for scoring cricket matches.",
+    body: ["Our school team took it to the quarter-finals of SLIIT CodeFest 2019."],
+    role: "School team",
+    when: "2019",
+    year: "2019",
+    stack: ["Python"],
+    areas: [],
   },
 ];
 
-export const contributions = [
+/** Filters that are always offered. A skill can add any other tag. */
+export const baseFilters = ["Web", "Machine learning", "Python", "Java"];
+
+export const matches = (p: Project, tag: string) =>
+  p.areas.includes(tag) || p.stack.includes(tag);
+
+/**
+ * Mean R² over three trials for each round, from
+ * testScripts/results/metrics_tables in the FLRegressionFwr repository.
+ */
+export const training = [
   {
-    href: "https://github.com/huggingface/transformers/pulls?q=is%3Apr+author%3AJ3r3myPerera",
+    name: "SmartFedProx",
+    scores: [0.251, 0.554, 0.557, 0.647, 0.376, 0.593, 0.628, 0.644, 0.517, 0.654, 0.6, 0.574, 0.589, 0.623, 0.637, 0.651, 0.61, 0.654, 0.636, 0.68, 0.719, 0.731, 0.678, 0.678, 0.73],
+  },
+  {
+    name: "FedProx",
+    scores: [0.251, 0.554, 0.557, 0.556, 0.66, 0.39, 0.645, 0.623, 0.619, 0.534, 0.635, 0.655, 0.615, 0.649, 0.682, 0.595, 0.517, 0.649, 0.608, 0.663, 0.64, 0.676, 0.678, 0.659, 0.586],
+  },
+  {
+    name: "FedAvg",
+    scores: [0.264, 0.566, 0.513, 0.535, 0.621, 0.286, 0.65, 0.532, 0.509, 0.449, 0.568, 0.541, 0.452, 0.573, 0.588, 0.447, 0.474, 0.59, 0.57, 0.473, 0.564, 0.572, 0.58, 0.587, 0.396],
+  },
+];
+
+type PullRequest = { title: string; number: number; state: string };
+
+export const contributions: { repo: string; about: string; pulls: PullRequest[] }[] = [
+  {
     repo: "huggingface/transformers",
-    fact: "Two pull requests merged",
-    body: "Fixed partial batches in mask generation and the video classification pipeline. I have reviewed code here too.",
+    about: "Machine learning models in Python. I’ve reviewed code here too.",
+    pulls: [
+      { title: "Fix the video processor in the video classification pipeline", number: 46256, state: "Merged June 2026" },
+      { title: "Fix an off-by-one in mask generation for partial batches", number: 46136, state: "Merged May 2026" },
+    ],
   },
   {
-    href: "https://github.com/PrefectHQ/prefect/pulls?q=is%3Apr+author%3AJ3r3myPerera",
     repo: "PrefectHQ/prefect",
-    fact: "Three pull requests merged",
-    body: "Made the workflow runner check that a process is alive, use timezone-aware timestamps, and drop redundant state.",
+    about: "Workflow orchestration for Python data pipelines.",
+    pulls: [
+      { title: "Check that a process is alive before adding it to the process map", number: 22006, state: "Merged May 2026" },
+      { title: "Remove a redundant set from the scheduled run poller", number: 21982, state: "Merged May 2026" },
+      { title: "Use timezone-aware timestamps in the runner", number: 21961, state: "Merged May 2026" },
+    ],
   },
   {
-    href: "https://github.com/moresamwilson/running-heatmap/pulls?q=is%3Apr+author%3AJ3r3myPerera",
     repo: "moresamwilson/running-heatmap",
-    fact: "One pull request open",
-    body: "Adding GPX files to a tool that turns a Strava export into an interactive map of your runs.",
+    about: "Turns a Strava export into an interactive map of your runs.",
+    pulls: [{ title: "Support GPX activity files", number: 2, state: "Open" }],
   },
   {
-    href: "https://github.com/exelban/stats/pulls?q=is%3Apr+author%3AJ3r3myPerera",
     repo: "exelban/stats",
-    fact: "One feature proposed",
-    body: "A monitor view for the macOS menu bar system monitor, written in Swift.",
+    about: "A system monitor for the macOS menu bar, written in Swift.",
+    pulls: [{ title: "Add a combined monitor view", number: 3222, state: "Proposed, not merged" }],
   },
 ];
 
@@ -152,9 +267,8 @@ export const roles = [
     period: "July 2024 to now",
     location: "Colombo, Sri Lanka",
     points: [
-      "I build enterprise software used by customers around the world.",
-      "I work across the stack: new features, real-world bugs, and work shared across distributed teams.",
-      "I keep working on the fundamentals: code quality, testing and design.",
+      "I work on enterprise software used by customers around the world. That means building features and fixing bugs across the stack, with teams in different locations.",
+      "I also put time into testing, design and code quality.",
     ],
   },
   {
@@ -163,9 +277,7 @@ export const roles = [
     period: "February to September 2021",
     location: "Head Office, Colombo",
     points: [
-      "I helped customers by phone, by email and in person.",
-      "I worked with internal teams to find and fix customer issues.",
-      "I handled bank-issued endorsements from start to finish.",
+      "I answered customers’ questions by phone, by email and in person, and worked with other teams in the bank to sort out their problems. I also handled bank-issued endorsements from start to finish.",
     ],
   },
 ];
@@ -184,7 +296,7 @@ export const skills = [
     items: ["PyTorch", "Scikit-learn", "Federated learning", "MLP neural networks", "Data preprocessing"],
   },
   {
-    title: "Practice",
+    title: "Practices",
     items: ["Agile", "Git and GitHub", "CI/CD", "Code review", "Testing"],
   },
 ];

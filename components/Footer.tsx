@@ -2,7 +2,7 @@ import { GITHUB, LINKEDIN } from "@/lib/content";
 
 export default function Footer() {
   return (
-    <footer className="wrap mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-small text-muted">
+    <footer className="wrap mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-small text-muted">
       <p>© {new Date().getFullYear()} Jeremy Perera</p>
       <ul className="flex gap-7">
         {[

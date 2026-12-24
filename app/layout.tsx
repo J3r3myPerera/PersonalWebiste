@@ -1,18 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import "./globals.css";
 
-const hanken = localFont({
-  src: "./fonts/HankenGrotesk-latin.woff2",
-  weight: "400 700",
+const display = Red_Hat_Display({
+  subsets: ["latin"],
   display: "swap",
-  variable: "--font-hanken",
+  variable: "--font-display",
+});
+
+const text = Red_Hat_Text({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-text",
 });
 
 const title = "Jeremy Perera, Software Engineer in Colombo";
 const description =
-  "Jeremy Perera is a software engineer at IFS in Colombo and a First Class Honours graduate in Software Engineering, working in web, backend and machine learning.";
+  "Jeremy Perera is a software engineer at IFS in Colombo with a First Class Honours degree. Projects in web, backend and machine learning, plus open source work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jeremyperera.com"),
@@ -34,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#eceff3",
 };
 
 export default function RootLayout({
@@ -46,7 +51,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={hanken.variable}
+      className={`${display.variable} ${text.variable}`}
     >
       <body>
         <a href="#main" className="skip-link">

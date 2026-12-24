@@ -1,11 +1,11 @@
 import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import OpenSource from "@/components/OpenSource";
+import Intro from "@/components/Intro";
+import WorkFilterProvider from "@/components/WorkFilter";
+import Work from "@/components/Work";
 import Skills from "@/components/Skills";
-import Education from "@/components/Education";
+import OpenSource from "@/components/OpenSource";
+import Experience from "@/components/Experience";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -14,13 +14,14 @@ export default function Home() {
     <>
       <Navigation />
       <main id="main">
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
+        <Intro />
+        <WorkFilterProvider>
+          <Work />
+          <Skills />
+        </WorkFilterProvider>
         <OpenSource />
-        <Skills />
-        <Education />
+        <Experience />
+        <About />
         <Contact />
       </main>
       <Footer />

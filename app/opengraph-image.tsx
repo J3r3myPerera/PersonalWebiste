@@ -20,8 +20,8 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#ffffff",
-          color: "#19191b",
+          backgroundColor: "#eceff3",
+          color: "#151a21",
           padding: 80,
           fontFamily: "Hanken",
         }}
@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
           }}
         >
           <span>Jeremy Perera</span>
-          <span style={{ color: "#5f5f66" }}>Software engineer at IFS</span>
+          <span style={{ color: "#1f4bd8" }}>Software engineer at IFS</span>
         </div>
         <span style={{ fontSize: 34 }}>
           First Class Honours, BEng Software Engineering
