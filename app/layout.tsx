@@ -15,9 +15,9 @@ const text = Red_Hat_Text({
   variable: "--font-text",
 });
 
-const title = "Jeremy Perera, Software Engineer in Colombo";
+const title = "Jeremy Perera, Software Engineer and Researcher in Colombo";
 const description =
-  "Jeremy Perera is a software engineer at IFS in Colombo with a First Class Honours degree. Projects in web, backend and machine learning, plus open source work.";
+  "Jeremy Perera is a software engineer and researcher in Colombo with a First Class Honours degree. Projects in web, backend and machine learning, plus open source work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jeremyperera.com"),

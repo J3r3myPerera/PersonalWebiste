@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Jeremy Perera, software engineer at IFS and First Class Honours graduate";
+  "Jeremy Perera, software engineer and researcher with First Class Honours";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,13 +30,13 @@ export default async function OpengraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 84,
+            fontSize: 70,
             letterSpacing: "-0.03em",
             lineHeight: 1.12,
           }}
         >
           <span>Jeremy Perera</span>
-          <span style={{ color: "#1f4bd8" }}>Software engineer at IFS</span>
+          <span style={{ color: "#1f4bd8" }}>Software engineer and researcher</span>
         </div>
         <span style={{ fontSize: 34 }}>
           First Class Honours, BEng Software Engineering
